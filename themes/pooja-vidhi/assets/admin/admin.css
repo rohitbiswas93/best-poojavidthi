@@ -1,0 +1,36 @@
+/* Pooja Vidhi admin fields (post meta boxes + menu item fields) */
+.pv-tabs__nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #dcdcde;margin:0 0 16px}
+.pv-tabs__btn{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;font-weight:600;color:#50575e}
+.pv-tabs__btn:hover{color:#e65100}
+.pv-tabs__btn.is-active{color:#e65100;border-bottom-color:#e65100}
+.pv-tabs__panel{display:none}
+.pv-tabs__panel.is-active{display:block}
+.pv-field{margin:0 0 16px}
+.pv-field__label{display:block;font-weight:600;margin-bottom:6px}
+.pv-field .description{margin-top:4px}
+.pv-toggle{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.pv-media{display:flex;gap:8px}
+.pv-media input{flex:1}
+.pv-attachment__preview{display:block;max-width:120px;height:auto;margin:0 0 8px;border:1px solid #dcdcde;border-radius:4px}
+.pv-repeater{border:1px solid #dcdcde;border-radius:6px;padding:12px;background:#fafafa}
+.pv-repeater__rows{display:grid;gap:12px;margin-bottom:12px}
+.pv-row{background:#fff;border:1px solid #dcdcde;border-radius:6px}
+.pv-row__tools{display:flex;gap:12px;align-items:center;padding:6px 12px;background:#f6f7f7;border-bottom:1px solid #dcdcde}
+.pv-row__tools .button-link-delete{margin-left:auto}
+.pv-row__handle{color:#8c8f94}
+.pv-row__fields{padding:12px}
+.pv-row__fields .pv-field:last-child{margin-bottom:0}
+.pv-nav-fields{border-top:1px solid #dcdcde;margin-top:12px;padding-top:8px}
+.pv-nav-fields .pv-field{margin-bottom:10px}
+
+/* ---- Select2 (badges, best day) in the Pooja Vidhi Details box ---- */
+.pv-field .select2-container { max-width: 100%; }
+.pv-field .select2-container--default .select2-selection--multiple { min-height: 40px; border-color: #8c8f94; border-radius: 4px; padding: 2px 4px; }
+.pv-field .select2-container--default.select2-container--focus .select2-selection--multiple,
+.pv-field .select2-container--default.select2-container--open .select2-selection--multiple { border-color: #e65100; box-shadow: 0 0 0 1px #e65100; }
+.pv-field .select2-container--default .select2-selection--multiple .select2-selection__choice { background: #fff3e0; border: 1px solid #ffb74d; color: #7a3b00; border-radius: 999px; padding: 2px 10px; margin: 4px 4px 0 0; }
+.pv-field .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { color: #b45309; margin-right: 6px; }
+.select2-container--default .select2-results__option--highlighted[aria-selected] { background: #e65100; }
+.select2-dropdown { z-index: 100100; }
+/* Compact editor for the subtitle */
+.pv-field--html .wp-editor-container { border-color: #c3c4c7; }

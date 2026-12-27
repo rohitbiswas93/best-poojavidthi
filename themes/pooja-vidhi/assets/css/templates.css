@@ -1,0 +1,188 @@
+/* ==========================================================================
+ * Page templates: About, Temples, Services, Gallery, FAQ, Festival Calendar.
+ * Class prefix "pg-". Uses theme variables only, so light + dark both work.
+ * ======================================================================== */
+
+.pg-head { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
+.pg-head.is-left { margin-left: 0; text-align: left; }
+.pg-lead { color: var(--pv-muted); font-size: 1.1rem; max-width: 720px; margin-inline: auto; }
+
+/* ----- Pills (filters) ----- */
+.pv-pills { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 2rem; }
+.pv-pill {
+	border: 1px solid var(--pv-line);
+	background: var(--pv-surface);
+	color: var(--pv-text);
+	padding: .55rem 1.25rem;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: .9rem;
+	transition: background-color .3s, color .3s, border-color .3s, transform .3s var(--pv-ease), box-shadow .3s;
+}
+.pv-pill:hover { border-color: var(--pv-saffron); color: var(--pv-saffron); transform: translateY(-2px); }
+.pv-pill.is-active { background: var(--pv-grad); border-color: transparent; color: #fff; box-shadow: 0 10px 24px rgba(var(--pv-saffron-rgb), .35); }
+.pv-search {
+	position: relative;
+	max-width: 440px;
+	margin: 0 auto 2rem;
+}
+.pv-search .form-control { padding-left: 3rem; border-radius: 999px; }
+.pv-search > .icon-fa { position: absolute; left: 1.15rem; top: 50%; transform: translateY(-50%); color: var(--pv-saffron); pointer-events: none; }
+.pg-empty { text-align: center; color: var(--pv-muted); padding: 2rem 0; font-weight: 600; }
+[data-filter-item][hidden] { display: none !important; }
+
+/* ----- Stats ----- */
+.pg-stats { position: relative; margin-top: -56px; z-index: 3; }
+.pg-stat {
+	text-align: center;
+	padding: 1.8rem 1rem;
+	border-radius: var(--pv-radius-xl);
+	background: var(--pv-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid var(--pv-line);
+	box-shadow: var(--pv-shadow-md);
+	height: 100%;
+}
+.pg-stat__icon { font-size: 1.5rem; color: var(--pv-saffron); margin-bottom: .4rem; }
+.pg-stat__num { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; background: var(--pv-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pg-stat__label { color: var(--pv-muted); font-weight: 600; font-size: .9rem; margin: 0; }
+
+/* ----- Story / split sections ----- */
+.pg-split__media { position: relative; }
+.pg-split__media img { border-radius: var(--pv-radius-xl); box-shadow: var(--pv-shadow-lg); width: 100%; height: auto; object-fit: cover; }
+.pg-split__media::before {
+	content: "";
+	position: absolute;
+	inset: 22px -18px -18px 22px;
+	border-radius: var(--pv-radius-xl);
+	border: 2px solid var(--pv-gold);
+	z-index: -1;
+	opacity: .7;
+}
+.pg-split__badge {
+	position: absolute;
+	left: -14px;
+	bottom: 28px;
+	padding: .9rem 1.2rem;
+	border-radius: 18px;
+	background: var(--pv-grad);
+	color: #fff;
+	box-shadow: var(--pv-shadow-md);
+	font-weight: 700;
+	line-height: 1.2;
+}
+.pg-split__badge small { display: block; font-weight: 500; opacity: .9; }
+.pg-checks { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .6rem; }
+.pg-checks li { display: flex; gap: .7rem; align-items: flex-start; }
+.pg-checks .icon-fa { color: var(--pv-saffron); margin-top: .3rem; }
+
+/* ----- Value / feature cards ----- */
+.pg-feature { height: 100%; text-align: center; }
+.pg-feature .pv-card__icon { margin-inline: auto; }
+
+/* ----- Team ----- */
+.pg-team { text-align: center; overflow: hidden; height: 100%; }
+.pg-team__photo { aspect-ratio: 1; overflow: hidden; }
+.pg-team__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--pv-ease); }
+.pg-team:hover .pg-team__photo img { transform: scale(1.08); }
+.pg-team__role { color: var(--pv-saffron); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ----- Timeline ----- */
+.pg-timeline { position: relative; max-width: 860px; margin: 0 auto; padding: 0; list-style: none; }
+.pg-timeline::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--pv-saffron), var(--pv-gold)); border-radius: 3px; }
+.pg-timeline__item { position: relative; padding: 0 0 2.2rem 70px; }
+.pg-timeline__dot { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--pv-surface); border: 3px solid var(--pv-saffron); display: grid; place-items: center; color: var(--pv-saffron); box-shadow: 0 0 0 6px rgba(var(--pv-saffron-rgb), .12); }
+.pg-timeline__year { font-family: var(--font-display); font-size: 1.5rem; color: var(--pv-saffron); line-height: 1; }
+@media (min-width: 992px) {
+	.pg-timeline::before { left: 50%; margin-left: -1.5px; }
+	.pg-timeline__item { width: 50%; padding: 0 56px 2.4rem 0; text-align: right; }
+	.pg-timeline__item:nth-child(even) { margin-left: 50%; padding: 0 0 2.4rem 56px; text-align: left; }
+	.pg-timeline__dot { left: auto; right: -23px; }
+	.pg-timeline__item:nth-child(even) .pg-timeline__dot { right: auto; left: -23px; }
+}
+
+/* ----- Temples ----- */
+.temple-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+.temple-card__media { position: relative; aspect-ratio: 10 / 7; overflow: hidden; }
+.temple-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--pv-ease); }
+.temple-card:hover .temple-card__media img { transform: scale(1.08); }
+.temple-card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(12, 6, 4, .7)); pointer-events: none; }
+.temple-card__chip {
+	position: absolute;
+	z-index: 2;
+	left: 14px;
+	top: 14px;
+	padding: .3rem .8rem;
+	border-radius: 999px;
+	background: rgba(12, 6, 4, .62);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: #fff;
+	font-size: .75rem;
+	font-weight: 600;
+}
+.temple-card__loc { position: absolute; z-index: 2; left: 16px; bottom: 12px; color: #fff; font-weight: 600; font-size: .9rem; display: flex; gap: .4rem; align-items: center; }
+.temple-card__body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+.temple-card__title { font-size: 1.35rem; margin-bottom: .4rem; }
+.temple-card__deity { color: var(--pv-saffron); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.temple-card__text { color: var(--pv-muted); flex: 1; }
+.temple-meta { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .35rem; font-size: .9rem; color: var(--pv-muted); }
+.temple-meta li { display: flex; gap: .6rem; align-items: baseline; }
+.temple-meta .icon-fa { color: var(--pv-saffron); width: 1.1em; text-align: center; }
+.temple-modal__img { width: 100%; border-radius: 16px; margin-bottom: 1rem; }
+.temple-spot { display: grid; gap: 1.2rem; }
+.pg-guide { height: 100%; }
+.pg-guide .pv-card__icon { margin-bottom: 1rem; }
+
+/* ----- Services ----- */
+.service-card { height: 100%; display: flex; flex-direction: column; }
+.service-card .card-body { display: flex; flex-direction: column; flex: 1; }
+.service-card__price { font-family: var(--font-display); font-size: 1.9rem; color: var(--pv-saffron); line-height: 1; margin: .6rem 0 .2rem; }
+.service-card__price small { font-family: var(--font-body); font-size: .8rem; color: var(--pv-muted); font-weight: 500; }
+.service-card.is-popular { border-color: var(--pv-saffron); box-shadow: 0 24px 60px rgba(var(--pv-saffron-rgb), .22); }
+.service-card__ribbon { position: absolute; top: 18px; right: -34px; transform: rotate(40deg); width: 140px; text-align: center; background: var(--pv-grad); color: #fff; font-size: .72rem; font-weight: 700; padding: .3rem 0; letter-spacing: .08em; text-transform: uppercase; z-index: 2; }
+.service-card { overflow: hidden; }
+.pg-steps { counter-reset: pg; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pg-step { position: relative; text-align: center; padding: 2.2rem 1.4rem 1.6rem; border-radius: var(--pv-radius-xl); background: var(--pv-surface); border: 1px solid var(--pv-line); box-shadow: var(--pv-shadow-sm); }
+.pg-step::before { counter-increment: pg; content: counter(pg); position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--pv-grad); color: #fff; font-family: var(--font-display); font-size: 1.3rem; box-shadow: 0 8px 20px rgba(var(--pv-saffron-rgb), .35); }
+
+/* ----- Gallery (masonry) ----- */
+.pg-gallery { columns: 1; column-gap: 1.25rem; }
+@media (min-width: 576px) { .pg-gallery { columns: 2; } }
+@media (min-width: 992px) { .pg-gallery { columns: 3; } }
+.pg-gallery__item { break-inside: avoid; margin: 0 0 1.25rem; display: block; }
+.pg-gallery__link { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: var(--pv-shadow-sm); }
+.pg-gallery__link img { width: 100%; height: auto; display: block; transition: transform .9s var(--pv-ease); }
+.pg-gallery__link::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(12, 6, 4, .75)); opacity: 0; transition: opacity .4s; }
+.pg-gallery__link:hover img { transform: scale(1.07); }
+.pg-gallery__link:hover::after { opacity: 1; }
+.pg-gallery__cap { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s var(--pv-ease); }
+.pg-gallery__zoom { position: absolute; z-index: 2; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .92); color: var(--pv-saffron); opacity: 0; transform: scale(.7); transition: opacity .35s, transform .4s var(--pv-ease); }
+.pg-gallery__link:hover .pg-gallery__cap, .pg-gallery__link:focus-visible .pg-gallery__cap { opacity: 1; transform: none; }
+.pg-gallery__link:hover .pg-gallery__zoom, .pg-gallery__link:focus-visible .pg-gallery__zoom { opacity: 1; transform: none; }
+
+/* ----- FAQ ----- */
+.pg-faq .accordion-item { border-radius: 18px !important; margin-bottom: 1rem; border: 1px solid var(--pv-line); overflow: hidden; background: var(--pv-surface); }
+.pg-faq .accordion-button { font-weight: 600; padding: 1.2rem 1.4rem; background: transparent; box-shadow: none; }
+.pg-faq .accordion-button:not(.collapsed) { color: var(--pv-saffron); background: var(--pv-tint); }
+.pg-faq .accordion-button:focus { box-shadow: var(--pv-ring); }
+.pg-faq .accordion-body { color: var(--pv-muted); padding: 1.2rem 1.4rem 1.5rem; }
+.pg-faq__side { position: sticky; top: calc(var(--header-h) + 24px); }
+
+/* ----- Festival calendar ----- */
+.cal-list { display: grid; gap: 1.1rem; }
+.cal-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 1.2rem; align-items: center; padding: 1.1rem 1.4rem; border-radius: 22px; background: var(--pv-surface); border: 1px solid var(--pv-line); box-shadow: var(--pv-shadow-sm); transition: transform .35s var(--pv-ease), box-shadow .35s, border-color .3s; }
+.cal-row:hover { transform: translateX(6px); box-shadow: var(--pv-shadow-md); border-color: var(--pv-saffron); }
+.cal-date { text-align: center; border-radius: 18px; padding: .7rem .4rem; background: var(--pv-grad); color: #fff; line-height: 1.1; }
+.cal-date__day { display: block; font-family: var(--font-display); font-size: 2rem; }
+.cal-date__mon { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.cal-row__title { font-size: 1.25rem; margin: 0 0 .2rem; }
+.cal-row__text { color: var(--pv-muted); margin: 0; }
+.cal-row__soon { font-size: .78rem; font-weight: 700; padding: .25rem .75rem; border-radius: 999px; background: rgba(var(--pv-saffron-rgb), .12); color: var(--pv-saffron); white-space: nowrap; }
+@media (max-width: 575px) { .cal-row { grid-template-columns: 74px 1fr; } .cal-row__action { grid-column: 1 / -1; } }
+.cal-month { font-family: var(--font-display); font-size: 1.6rem; margin: 2.2rem 0 1rem; display: flex; align-items: center; gap: 1rem; }
+.cal-month::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--pv-gold), transparent); }
+
+/* ----- CTA banner reuse ----- */
+.pg-cta .booking-banner { position: relative; overflow: hidden; }

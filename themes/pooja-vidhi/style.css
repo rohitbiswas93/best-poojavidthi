@@ -1,0 +1,31 @@
+/*
+Theme Name:        Pooja Vidhi
+Theme URI:         https://example.com/pooja-vidhi
+Author:            Pooja Vidhi
+Description:       A Bootstrap 5 powered WordPress theme for pooja vidhi websites. One custom post type (Pooja Vidhi) with core meta fields (samagri, vidhi steps, mantras, aarti, katha, prayer, FAQs), Contact Form 7 contact page, demo content installed on activation, a mega menu and a modern ES-module front end (GSAP, Lenis, Bootstrap). No jQuery, no ACF. Child-theme friendly.
+Version:           2.3.0
+Requires at least: 6.3
+Tested up to:      6.8
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       pooja-vidhi
+Tags:              custom-menu, custom-logo, featured-images, translation-ready, threaded-comments, one-column, accessibility-ready
+
+Styles live in /assets/css/ (Bootstrap + theme files). This file is only the
+theme header plus a few last-resort rules. Put customisations in a child theme.
+*/
+
+/* Gutenberg alignment helpers */
+.alignwide{margin-inline:auto;max-width:1140px}
+.alignfull{width:100vw;margin-left:calc(50% - 50vw)}
+.wp-caption-text,.gallery-caption{font-size:.85rem;color:#6b5a4e}
+.sticky,.bypostauthor{display:block}
+
+
+@media (max-width:991px) {
+    div.tnp-subscription, form.tnp-subscription, form.tnp-profile {
+	margin: 0 !important;
+	max-width: 100% !important;
+}
+}

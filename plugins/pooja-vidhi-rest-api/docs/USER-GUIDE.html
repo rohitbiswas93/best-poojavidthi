@@ -1,0 +1,575 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Pooja Vidhi REST API: User Guide</title><style>:root{--bg:#fffcf7;--fg:#2b1f17;--muted:#6b5a4e;--line:#ecd9c3;--accent:#e65100;--gold:#b8860b;--code:#fff3e0}
+@media (prefers-color-scheme:dark){:root{--bg:#120c08;--fg:#f5ece2;--muted:#bba998;--line:#3a2a1f;--accent:#ff8a3d;--gold:#d4af37;--code:#1e1510}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header.hero{padding:56px 24px;text-align:center;background:linear-gradient(135deg,#3a1408,#8a2e05 55%,#e65100);color:#fff}header.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)}header.hero p{margin:0;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:.92rem;border-right:1px solid var(--line);padding-right:20px}nav.toc ul{list-style:none;margin:0;padding:0}nav.toc li{margin:.25rem 0}nav.toc ul ul{padding-left:14px}nav.toc a{color:var(--muted);text-decoration:none}nav.toc a:hover{color:var(--accent)}
+main h1{display:none}main h2{margin-top:2.4rem;padding-bottom:.4rem;border-bottom:2px solid var(--line);color:var(--accent)}main h3{margin-top:1.8rem}main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--code)}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font-size:.9em}pre{background:#1d1510;color:#f6e9d9;padding:16px;border-radius:12px;overflow:auto}pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--gold);background:var(--code);border-radius:0 8px 8px 0}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;border:0;max-height:none;padding:0}}@media print{nav.toc{display:none}.wrap{display:block}header.hero{background:none;color:#000}}</style></head><body><header class='hero'><h1>Pooja Vidhi REST API: User Guide</h1><p>Version 1.1.0</p></header><div class='wrap'><nav class='toc' aria-label='Contents'><div class="toc">
+<ul>
+<li><a href="#1-install">1. Install</a></li>
+<li><a href="#2-settings">2. Settings</a><ul>
+<li><a href="#using-the-api-key">Using the API key</a></li>
+</ul>
+</li>
+<li><a href="#3-quick-start">3. Quick start</a></li>
+<li><a href="#4-endpoints">4. Endpoints</a><ul>
+<li><a href="#41-site">4.1 Site</a></li>
+<li><a href="#42-pooja-vidhis">4.2 Pooja vidhis</a></li>
+<li><a href="#43-temples">4.3 Temples</a></li>
+<li><a href="#44-ekadashi">4.4 Ekadashi</a></li>
+<li><a href="#45-festivals">4.5 Festivals</a></li>
+<li><a href="#46-pages">4.6 Pages</a></li>
+<li><a href="#47-menus">4.7 Menus</a></li>
+<li><a href="#48-search">4.8 Search</a></li>
+<li><a href="#49-openapi">4.9 OpenAPI</a></li>
+</ul>
+</li>
+<li><a href="#5-paging-headers-and-errors">5. Paging, headers and errors</a></li>
+<li><a href="#6-images">6. Images</a></li>
+<li><a href="#7-caching">7. Caching</a></li>
+<li><a href="#8-troubleshooting">8. Troubleshooting</a></li>
+<li><a href="#9-for-developers">9. For developers</a><ul>
+<li><a href="#structure">Structure</a></li>
+<li><a href="#data-sources">Data sources</a></li>
+<li><a href="#security-notes">Security notes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav><main><h1 id="pooja-vidhi-rest-api-user-guide">Pooja Vidhi REST API: User Guide</h1>
+<p>Version 1.1.0 · For site owners and app developers</p>
+<p>This plugin adds a clean, <strong>read-only JSON API</strong> to a site that uses the <strong>Pooja Vidhi theme (2.2 or newer)</strong>. Use it to build a mobile app, show your content on another website, or feed a chatbot.</p>
+<ul>
+<li>No WordPress login is needed to read public content (unless you turn on the API key).</li>
+<li>Nothing can be changed through the API: it only answers <code>GET</code> requests.</li>
+<li>Responses are cached and the cache clears itself when you edit content.</li>
+</ul>
+<hr />
+<h2 id="1-install">1. Install</h2>
+<ol>
+<li>Make sure the <strong>Pooja Vidhi theme</strong> is active.</li>
+<li><strong>Plugins → Add New → Upload Plugin</strong>, choose <code>pooja-vidhi-rest-api.zip</code>, <strong>Install Now</strong>, <strong>Activate</strong>.</li>
+<li>Open <strong>Settings → Pooja Vidhi API</strong>. The page shows your base URL, for example:</li>
+</ol>
+<pre><code>https://your-site.com/wp-json/pooja-vidhi/v1
+</code></pre>
+<ol start="4">
+<li>Open <code>https://your-site.com/wp-json/pooja-vidhi/v1/site</code> in a browser. If you see JSON, the API works.</li>
+</ol>
+<blockquote>
+<p>If you get a "not found" error, open <strong>Settings → Permalinks</strong> and click <strong>Save Changes</strong>. Sites with "Plain" permalinks can use <code>https://your-site.com/?rest_route=/pooja-vidhi/v1/site</code>.</p>
+</blockquote>
+<hr />
+<h2 id="2-settings">2. Settings</h2>
+<p><strong>Settings → Pooja Vidhi API</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Endpoint groups</strong></td>
+<td>Switch whole groups on or off (vidhis, temples, Ekadashi, festivals, pages, menus, search). <em>Site info</em> and <em>OpenAPI</em> are always on.</td>
+</tr>
+<tr>
+<td><strong>Require an API key</strong></td>
+<td>When on, every request must send your key. Use it to keep the API private.</td>
+</tr>
+<tr>
+<td><strong>API key</strong></td>
+<td>Shown on the page. Tick <em>Generate a new key</em> and save to replace it.</td>
+</tr>
+<tr>
+<td><strong>Allowed origins (CORS)</strong></td>
+<td><code>*</code> lets any website call the API from a browser. Or list your sites: <code>https://app.example.com, https://example.com</code>. Mobile apps are not affected by CORS.</td>
+</tr>
+<tr>
+<td><strong>Cache (seconds)</strong></td>
+<td>How long responses are kept. <code>0</code> turns the cache off. Editing any content clears it automatically.</td>
+</tr>
+<tr>
+<td><strong>Items per page</strong></td>
+<td>Default and maximum page size for lists.</td>
+</tr>
+<tr>
+<td><strong>Clear cached responses</strong></td>
+<td>Button to empty the cache now.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="using-the-api-key">Using the API key</h3>
+<p>Send the key in a header:</p>
+<pre><code>X-PV-API-Key: 1266d24769fe06876e8d9630163aef71
+</code></pre>
+<p>A query argument <code>?api_key=...</code> also works, but headers are safer because URLs end up in logs. A key inside a mobile app can be found by a determined person, so treat it as a spam filter and not as a secret. Requests without a valid key get <code>401</code>.</p>
+<hr />
+<h2 id="3-quick-start">3. Quick start</h2>
+<pre><code class="language-bash"># the next Ekadashi
+curl &quot;https://your-site.com/wp-json/pooja-vidhi/v1/ekadashi/next&quot;
+
+# temples within 300 km of Varanasi, nearest first
+curl &quot;https://your-site.com/wp-json/pooja-vidhi/v1/temples?near=25.31,83.01&amp;radius=300&quot;
+
+# search everything for &quot;shiva&quot;
+curl &quot;https://your-site.com/wp-json/pooja-vidhi/v1/search?q=shiva&quot;
+</code></pre>
+<p>JavaScript:</p>
+<pre><code class="language-js">const base = 'https://your-site.com/wp-json/pooja-vidhi/v1';
+const res = await fetch(`${base}/temples?type=jyotirlinga`, {
+  headers: { 'X-PV-API-Key': 'YOUR_KEY' }          // only if you turned the key on
+});
+const temples = await res.json();
+console.log(res.headers.get('X-WP-Total'), temples[0].title);
+</code></pre>
+<p>PHP:</p>
+<pre><code class="language-php">$r = wp_remote_get( 'https://your-site.com/wp-json/pooja-vidhi/v1/ekadashi?upcoming=1' );
+$list = json_decode( wp_remote_retrieve_body( $r ), true );
+</code></pre>
+<hr />
+<h2 id="4-endpoints">4. Endpoints</h2>
+<p>All routes are under <code>/wp-json/pooja-vidhi/v1</code>. All are <code>GET</code>.</p>
+<h3 id="41-site">4.1 Site</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/site</code></td>
+<td>Site name, description, URL, logo, theme version, contact details, social links, appearance settings and counts of vidhis, temples and Ekadashis</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-pooja-vidhis">4.2 Pooja vidhis</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/vidhis</code></td>
+<td>List. Parameters below</td>
+</tr>
+<tr>
+<td><code>/vidhis/{id or slug}</code></td>
+<td>One vidhi: <code>content</code> plus <code>fields</code> (samagri, steps, mantras, aarti, katha, benefits, prayer, FAQs, muhurat...)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>Search words</td>
+</tr>
+<tr>
+<td><code>deity</code></td>
+<td>Deity slug, e.g. <code>shiva</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Pooja type slug</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Vidhi category slug (if your site uses categories)</td>
+</tr>
+<tr>
+<td><code>featured</code></td>
+<td><code>1</code> = featured only</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td>Badge slug, e.g. <code>popular</code>, <code>festival-special</code></td>
+</tr>
+<tr>
+<td><code>best_day</code></td>
+<td>Best-day slug, e.g. <code>monday</code>, <code>ekadashi</code></td>
+</tr>
+<tr>
+<td><code>orderby</code></td>
+<td><code>date</code>, <code>title</code> or <code>festival_date</code></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>asc</code> or <code>desc</code></td>
+</tr>
+<tr>
+<td><code>page</code>, <code>per_page</code></td>
+<td>Paging</td>
+</tr>
+</tbody>
+</table>
+<p>List items contain: <code>id, slug, title, url, excerpt, image, date, modified, deities, types, badge, badges, subtitle, subtitle_html, duration, difficulty, muhurat, best_day, reading_time, festival_date, featured</code>.</p>
+<p>New in 1.1:</p>
+<ul>
+<li><code>badges</code> and <code>best_day</code> are lists of <code>{ "value": "festival-special", "label": "Festival Special" }</code>. <code>badge</code> (a single label, the first badge) is kept for older apps.</li>
+<li><code>subtitle</code> is plain text; <code>subtitle_html</code> keeps bold, italic and links.</li>
+<li><code>muhurat</code> is the time of day; the best days are in <code>best_day</code> (the two are separate fields).</li>
+<li><code>reading_time</code> is calculated automatically by the theme: <code>{ "minutes": 6, "words": 1101, "label": "6 min read" }</code>.</li>
+</ul>
+<h3 id="43-temples">4.3 Temples</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/temples</code></td>
+<td>List of temples</td>
+</tr>
+<tr>
+<td><code>/temples/{id or slug}</code></td>
+<td>Full temple: <code>fields</code> (history, significance, legend, schedule, poojas, how to reach, nearby, gallery, FAQs...) and <code>sections</code></td>
+</tr>
+<tr>
+<td><code>/temple-types</code></td>
+<td>Types (Jyotirlinga, Char Dham...) with counts</td>
+</tr>
+<tr>
+<td><code>/temple-states</code></td>
+<td>States with counts</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td>Name, place or deity words</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Type slug, e.g. <code>char-dham</code></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>State slug, e.g. <code>gujarat</code></td>
+</tr>
+<tr>
+<td><code>deity</code></td>
+<td>Partial match, e.g. <code>shiva</code></td>
+</tr>
+<tr>
+<td><code>featured</code></td>
+<td><code>1</code> = featured only</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>latitude,longitude</code>. Adds <code>distance_km</code> and sorts nearest first</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>With <code>near</code>: kilometres (default 500)</td>
+</tr>
+<tr>
+<td><code>orderby</code></td>
+<td><code>title</code>, <code>date</code> or <code>distance</code></td>
+</tr>
+<tr>
+<td><code>page</code>, <code>per_page</code></td>
+<td>Paging</td>
+</tr>
+</tbody>
+</table>
+<p>Example item (shortened):</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 61, &quot;slug&quot;: &quot;kedarnath&quot;, &quot;title&quot;: &quot;Kedarnath Temple&quot;,
+  &quot;tagline&quot;: &quot;A Himalayan Jyotirlinga ringed by snow peaks and reached on foot&quot;,
+  &quot;deity&quot;: &quot;Lord Shiva (Kedareshwar)&quot;, &quot;city&quot;: &quot;Kedarnath&quot;, &quot;state&quot;: &quot;Uttarakhand&quot;,
+  &quot;types&quot;: [{ &quot;slug&quot;: &quot;jyotirlinga&quot;, &quot;name&quot;: &quot;Jyotirlinga&quot; }],
+  &quot;location&quot;: { &quot;latitude&quot;: 30.7352, &quot;longitude&quot;: 79.0669 },
+  &quot;distance_km&quot;: 412.3,
+  &quot;image&quot;: { &quot;url&quot;: &quot;https://.../temple-03.jpg&quot;, &quot;sizes&quot;: { &quot;medium&quot;: { &quot;url&quot;: &quot;...&quot; } } }
+}
+</code></pre>
+<h3 id="44-ekadashi">4.4 Ekadashi</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ekadashi</code></td>
+<td>All 24 Ekadashis</td>
+</tr>
+<tr>
+<td><code>/ekadashi/next</code></td>
+<td>The next upcoming Ekadashi (not cached)</td>
+</tr>
+<tr>
+<td><code>/ekadashi/{slug or 1-24}</code></td>
+<td>One Ekadashi, e.g. <code>/ekadashi/nirjala-ekadashi</code> or <code>/ekadashi/6</code></td>
+</tr>
+<tr>
+<td><code>/ekadashi/guide</code></td>
+<td>Introduction, fasting types, do and don't, vrat steps, FAQs</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parameter (list)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paksha</code></td>
+<td><code>shukla</code> or <code>krishna</code></td>
+</tr>
+<tr>
+<td><code>month</code></td>
+<td>Hindu month, e.g. <code>Kartik</code></td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td>Words in name, month or summary</td>
+</tr>
+<tr>
+<td><code>upcoming</code></td>
+<td><code>1</code> = only dates from today on, soonest first</td>
+</tr>
+</tbody>
+</table>
+<p>Item:</p>
+<pre><code class="language-json">{
+  &quot;index&quot;: 6, &quot;slug&quot;: &quot;nirjala-ekadashi&quot;, &quot;name&quot;: &quot;Nirjala Ekadashi&quot;,
+  &quot;also_known_as&quot;: &quot;Bhimseni Ekadashi&quot;, &quot;month&quot;: &quot;Jyeshtha&quot;,
+  &quot;paksha&quot;: &quot;shukla&quot;, &quot;paksha_label&quot;: &quot;Shukla Paksha&quot;, &quot;deity&quot;: &quot;Lord Vishnu&quot;,
+  &quot;next_date&quot;: &quot;2027-01-26&quot;, &quot;days_until&quot;: 81,
+  &quot;summary&quot;: &quot;The strictest fast...&quot;, &quot;katha&quot;: &quot;...&quot;, &quot;benefit&quot;: &quot;Merit of all Ekadashis&quot;
+}
+</code></pre>
+<p><code>next_date</code> and <code>days_until</code> come from the dates the editor typed in <strong>Pages → Ekadashi Guide</strong>. Keep them current each year.</p>
+<h3 id="45-festivals">4.5 Festivals</h3>
+<p><code>/festivals</code> merges vidhis that have a festival date, events from the Festival Calendar page and the Ekadashi dates into one list sorted by date.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from</code></td>
+<td><code>YYYY-MM-DD</code> (default today)</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td><code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+<td><code>include</code></td>
+<td><code>vidhis,events,ekadashi</code> (any combination)</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Maximum items (1-200, default 50)</td>
+</tr>
+</tbody>
+</table>
+<p>Each entry: <code>date, title, text, type (vidhi | event | ekadashi), id, url</code>.</p>
+<h3 id="46-pages">4.6 Pages</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/pages</code></td>
+<td>Index of the template pages with their endpoints</td>
+</tr>
+<tr>
+<td><code>/pages/{key, slug or id}</code></td>
+<td>The page and its content <code>fields</code>. Keys: <code>about</code>, <code>temples</code>, <code>services</code>, <code>gallery</code>, <code>faq</code>, <code>calendar</code>, <code>ekadashi</code></td>
+</tr>
+</tbody>
+</table>
+<p>Images in fields are returned as objects with <code>id</code>, <code>alt</code>, <code>url</code> and <code>sizes</code>. Multi-line fields (such as highlights or features) are arrays of lines. Formatted text (history, story) is HTML.</p>
+<h3 id="47-menus">4.7 Menus</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/menus</code></td>
+<td>Menu locations and which menu is assigned</td>
+</tr>
+<tr>
+<td><code>/menus/{location, slug or id}</code></td>
+<td>The menu as a nested tree (<code>children</code>), e.g. <code>/menus/primary</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="48-search">4.8 Search</h3>
+<p><code>/search?q=shiva</code> searches vidhis, temples and Ekadashis.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>q</code></td>
+<td>Required, at least 2 characters</td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td><code>vidhis,temples,ekadashi</code></td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Per type, 1-20 (default 5)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="49-openapi">4.9 OpenAPI</h3>
+<p><code>/openapi</code> returns an OpenAPI 3.0 description. Import it into <strong>Postman</strong>, <strong>Insomnia</strong> or <strong>Swagger UI</strong>, or generate a client library from it.</p>
+<hr />
+<h2 id="5-paging-headers-and-errors">5. Paging, headers and errors</h2>
+<ul>
+<li>Lists return a JSON array. Use the headers <code>X-WP-Total</code> (total items) and <code>X-WP-TotalPages</code>.</li>
+<li><code>X-PVAPI-Cache: HIT</code> or <code>MISS</code> shows whether the answer came from the cache.</li>
+<li>Errors have this shape:</li>
+</ul>
+<pre><code class="language-json">{ &quot;code&quot;: &quot;pvapi_not_found&quot;, &quot;message&quot;: &quot;Temple was not found.&quot;, &quot;data&quot;: { &quot;status&quot;: 404 } }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>400</td>
+<td>A parameter is invalid (for example <code>near=abc</code>, a bad date or a missing <code>q</code>)</td>
+</tr>
+<tr>
+<td>401</td>
+<td>API key required or wrong</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Item not found</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-images">6. Images</h2>
+<p>Images are objects:</p>
+<pre><code class="language-json">{ &quot;id&quot;: 17, &quot;alt&quot;: &quot;Kedarnath Temple&quot;, &quot;url&quot;: &quot;.../temple-03.jpg&quot;,
+  &quot;sizes&quot;: { &quot;thumbnail&quot;: {&quot;url&quot;:&quot;...&quot;,&quot;width&quot;:150,&quot;height&quot;:150}, &quot;medium&quot;: {...}, &quot;large&quot;: {...}, &quot;full&quot;: {...} } }
+</code></pre>
+<p>Use <code>sizes.medium</code> for lists and <code>sizes.large</code> for detail screens.</p>
+<hr />
+<h2 id="7-caching">7. Caching</h2>
+<p>The cache is automatic. It is emptied when you publish, update or delete content, edit menus, change theme settings or switch the theme. If you use a page-cache plugin or CDN in front of the site, allow <code>/wp-json/pooja-vidhi/</code> to be cached for the same time or exclude it.</p>
+<hr />
+<h2 id="8-troubleshooting">8. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lists are empty</td>
+<td>The Pooja Vidhi theme must be active, and content must be published.</td>
+</tr>
+<tr>
+<td><code>/ekadashi</code> is empty</td>
+<td>A page using the <strong>Ekadashi Guide</strong> template must exist and have its 24 rows.</td>
+</tr>
+<tr>
+<td>404 on every route</td>
+<td><strong>Settings → Permalinks → Save Changes</strong>.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Turn the key requirement off, or send the header <code>X-PV-API-Key</code>.</td>
+</tr>
+<tr>
+<td>Browser says "blocked by CORS"</td>
+<td>Add your site's address to <strong>Allowed origins</strong>.</td>
+</tr>
+<tr>
+<td>Old data after an edit</td>
+<td>Click <strong>Clear cached responses</strong>.</td>
+</tr>
+<tr>
+<td>A security plugin blocks <code>/wp-json</code></td>
+<td>Allow the <code>pooja-vidhi/v1</code> namespace.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-for-developers">9. For developers</h2>
+<h3 id="structure">Structure</h3>
+<pre><code>pooja-vidhi-rest-api/
+├─ pooja-vidhi-rest-api.php        plugin header (version 1.1.0), constants, autoloader
+├─ uninstall.php                   removes settings and cache
+├─ includes/
+│  ├─ class-pvapi-plugin.php       bootstrap, route registration
+│  ├─ class-pvapi-settings.php     settings screen and storage
+│  ├─ class-pvapi-security.php     API key check, CORS headers
+│  ├─ class-pvapi-cache.php        transient cache with versioned keys
+│  ├─ class-pvapi-formatter.php    posts/terms/images/meta -&gt; clean arrays
+│  └─ controllers/                 one class per endpoint group
+└─ docs/                           this guide
+</code></pre>
+<p>Every file, class and function has PHPDoc. To add an endpoint create <code>class-pvapi-yourgroup-controller.php</code> extending <code>PVAPI_Controller</code>, implement <code>register_routes()</code> and add it to <code>PVAPI_Plugin::controllers()</code>.</p>
+<h3 id="data-sources">Data sources</h3>
+<p>The plugin reads the theme's post meta directly: vidhis <code>_pv_*</code>, temples <code>_pv_t_*</code>, page templates <code>_pv_pg_*</code>. It does not need the theme's PHP, only its post types (<code>pooja_vidhi</code>, <code>pv_temple</code>) and data.</p>
+<h3 id="security-notes">Security notes</h3>
+<p>Read-only; all parameters are validated and sanitised; no user data is exposed; CORS replaces WordPress's default "echo any origin" behaviour with your list; keys are compared in constant time.</p></main></div></body></html>

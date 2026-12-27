@@ -1,0 +1,168 @@
+/* ==========================================================================
+ * Dark mode + custom scrollbar.
+ * Light mode is the base theme. Dark mode is switched by
+ * <html data-theme="dark"> (set by an inline script in <head>, toggled by the
+ * header button). The three dark colours are editable in the admin:
+ * Pooja Vidhi > Theme Settings > Dark / Light Mode & Scrollbar.
+ * ======================================================================== */
+
+:root {
+	--pv-d-bg: #120c08;
+	--pv-d-surface: #1e1510;
+	--pv-d-text: #f5ece2;
+	--pv-sb-a: #e65100;
+	--pv-sb-b: #d4af37;
+	--pv-sb-track: #fff3e0;
+	--pv-sb-track-dark: #1a110c;
+	--pv-sb-size: 10px;
+	--pv-sb-mix: 0%;
+	--pv-overlay: .55;
+	--pv-sb-thumb: var(--pv-sb-a);
+	--pv-sb-track-now: var(--pv-sb-track);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+	:root { --pv-sb-thumb: color-mix(in srgb, var(--pv-sb-a), var(--pv-sb-b) var(--pv-sb-mix)); }
+}
+:root[data-theme="dark"] { --pv-sb-track-now: var(--pv-sb-track-dark); }
+
+/* ----- Scrollbar ----- */
+/* Firefox (no ::-webkit-scrollbar): standard properties. */
+@supports not selector(::-webkit-scrollbar) {
+	html, body, * { scrollbar-width: thin; scrollbar-color: var(--pv-sb-thumb) var(--pv-sb-track-now); }
+}
+/* Chrome / Edge / Safari: gradient, rounded thumb that shifts colour while scrolling. */
+::-webkit-scrollbar { width: var(--pv-sb-size); height: var(--pv-sb-size); }
+::-webkit-scrollbar-track { background: var(--pv-sb-track-now); }
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--pv-sb-a), var(--pv-sb-thumb));
+	border-radius: 999px;
+	border: 2px solid var(--pv-sb-track-now);
+	min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--pv-sb-thumb), var(--pv-sb-b)); }
+::-webkit-scrollbar-corner { background: var(--pv-sb-track-now); }
+
+/* ----- Theme-switch circular reveal (View Transitions API) ----- */
+.pv-theme-switching::view-transition-old(root),
+.pv-theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.pv-theme-switching::view-transition-new(root) { animation: pv-reveal .75s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes pv-reveal {
+	from { clip-path: circle(0 at var(--pv-vt-x, 50%) var(--pv-vt-y, 0)); }
+	to { clip-path: circle(var(--pv-vt-r, 150vmax) at var(--pv-vt-x, 50%) var(--pv-vt-y, 0)); }
+}
+
+/* ==========================================================================
+ * DARK THEME
+ * ======================================================================== */
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--pv-bg: var(--pv-d-bg);
+	--pv-surface: var(--pv-d-surface);
+	--pv-text: var(--pv-d-text);
+	--pv-muted: #bba998;
+	--pv-tint: color-mix(in srgb, var(--pv-d-surface) 90%, var(--pv-saffron));
+	--pv-soft: color-mix(in srgb, var(--pv-d-surface) 92%, var(--pv-gold));
+	--pv-border: rgba(255, 255, 255, .1);
+	--pv-line: rgba(212, 175, 55, .26);
+	--pv-shadow-sm: 0 6px 20px rgba(0, 0, 0, .35);
+	--pv-shadow-md: 0 14px 40px rgba(0, 0, 0, .45);
+	--pv-shadow-lg: 0 30px 70px rgba(0, 0, 0, .6);
+	--bs-body-bg: var(--pv-d-bg);
+	--bs-body-color: var(--pv-d-text);
+	--bs-heading-color: var(--pv-d-text);
+	--bs-border-color: var(--pv-line);
+	--bs-link-color-rgb: 255, 152, 70;
+	--bs-link-hover-color-rgb: 255, 183, 120;
+	--bs-secondary-color: var(--pv-muted);
+	--bs-tertiary-bg: var(--pv-d-surface);
+	--bs-emphasis-color: #fff;
+}
+
+[data-theme="dark"] body { background: var(--pv-d-bg); color: var(--pv-d-text); }
+[data-theme="dark"] .site-main { background: transparent; }
+[data-theme="dark"] .section--tint {
+	background:
+		radial-gradient(900px 380px at 12% 0%, rgba(var(--pv-saffron-rgb), .14), transparent 70%),
+		radial-gradient(800px 340px at 92% 100%, rgba(212, 175, 55, .08), transparent 70%),
+		color-mix(in srgb, var(--pv-d-bg) 94%, var(--pv-saffron));
+}
+[data-theme="dark"] .eyebrow { color: #ffb066; background: rgba(var(--pv-saffron-rgb), .16); }
+
+/* Header + menus */
+[data-theme="dark"] .site-header { color: var(--pv-d-text); }
+[data-theme="dark"] .site-header::before {
+	background: color-mix(in srgb, var(--pv-d-bg) 82%, transparent);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+[data-theme="dark"] .mega-panel__inner,
+[data-theme="dark"] .sub-menu { background: var(--pv-d-surface); border: 1px solid var(--pv-line); }
+[data-theme="dark"] .mega-link:hover,
+[data-theme="dark"] .sub-menu a:hover,
+[data-theme="dark"] .sub-menu li.current-menu-item > a { background: var(--pv-tint); }
+[data-theme="dark"] .menu-desc { color: var(--pv-muted); }
+[data-theme="dark"] .icon-btn { border-color: rgba(255, 255, 255, .16); }
+
+/* Cards & panels that hard-code white */
+[data-theme="dark"] .pv-card { --bs-card-bg: var(--pv-d-surface); --bs-card-color: var(--pv-d-text); --bs-card-border-color: var(--pv-line); }
+[data-theme="dark"] .pv-card--panchang,
+[data-theme="dark"] .pv-filter,
+[data-theme="dark"] .vidhi-nav .nav-link,
+[data-theme="dark"] .vidhi-step,
+[data-theme="dark"] .pv-share-btn,
+[data-theme="dark"] .pv-comment-card { background: var(--pv-d-surface); color: var(--pv-d-text); }
+[data-theme="dark"] .pv-card--aarti { background: linear-gradient(180deg, color-mix(in srgb, var(--pv-d-surface) 92%, var(--pv-gold)), var(--pv-d-surface)); }
+[data-theme="dark"] .pv-card__icon,
+[data-theme="dark"] .pv-card__media { background: linear-gradient(135deg, var(--pv-tint), color-mix(in srgb, var(--pv-d-surface) 80%, var(--pv-saffron))); }
+[data-theme="dark"] .prayer,
+[data-theme="dark"] .pv-category-badge { background: var(--pv-soft); border-color: var(--pv-line); }
+[data-theme="dark"] .vidhi-nav .nav-link.active { color: #fff; }
+[data-theme="dark"] .samagri-list .form-check:hover { background: var(--pv-tint); }
+
+/* Forms */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .pv-comment-form input[type=email],
+[data-theme="dark"] .pv-comment-form input[type=text],
+[data-theme="dark"] .pv-comment-form input[type=url],
+[data-theme="dark"] .pv-comment-form textarea {
+	background-color: color-mix(in srgb, var(--pv-d-surface) 80%, #000);
+	color: var(--pv-d-text);
+	border-color: var(--pv-line);
+}
+[data-theme="dark"] .form-control::placeholder { color: color-mix(in srgb, var(--pv-d-text) 45%, transparent); }
+[data-theme="dark"] .wpcf7 form.failed .wpcf7-response-output,
+[data-theme="dark"] .wpcf7 form.invalid .wpcf7-response-output,
+[data-theme="dark"] .wpcf7 form.unaccepted .wpcf7-response-output,
+[data-theme="dark"] .wpcf7 form.spam .wpcf7-response-output { background: rgba(220, 53, 69, .15); color: #f5b5bc; }
+
+/* Single article / blog pages */
+[data-theme="dark"] .pv-single-page { background: var(--pv-d-bg); }
+[data-theme="dark"] .pv-featured-image,
+[data-theme="dark"] .pv-post-tags a,
+[data-theme="dark"] .pv-comments-closed,
+[data-theme="dark"] .pv-related-image { background: var(--pv-soft); }
+[data-theme="dark"] .pv-article-content h2,
+[data-theme="dark"] .pv-article-content h3,
+[data-theme="dark"] .pv-article-content h4 { color: var(--pv-d-text); }
+[data-theme="dark"] .pv-article-content h2,
+[data-theme="dark"] .pv-comment-list .children { border-color: var(--pv-line); }
+[data-theme="dark"] .pv-article-content blockquote { background: var(--pv-soft); color: #f0c98a; }
+[data-theme="dark"] .pv-share-section { background: linear-gradient(135deg, var(--pv-soft), var(--pv-d-surface)); border-color: var(--pv-line); }
+[data-theme="dark"] .pv-sidebar-detail { border-color: var(--pv-border); }
+
+/* Bootstrap bits */
+[data-theme="dark"] .accordion { --bs-accordion-bg: var(--pv-d-surface); --bs-accordion-color: var(--pv-d-text); --bs-accordion-border-color: var(--pv-line); --bs-accordion-btn-color: var(--pv-d-text); --bs-accordion-active-bg: var(--pv-tint); --bs-accordion-active-color: #ffb066; }
+[data-theme="dark"] .modal-content { background: var(--pv-d-surface); color: var(--pv-d-text); border-color: var(--pv-line); }
+[data-theme="dark"] .pv-lightbox .modal-content { background: transparent; }
+[data-theme="dark"] .badge.text-bg-light { background: var(--pv-tint) !important; color: var(--pv-d-text) !important; }
+[data-theme="dark"] .btn-light { --bs-btn-bg: var(--pv-d-surface); --bs-btn-border-color: var(--pv-line); --bs-btn-hover-bg: var(--pv-tint); --bs-btn-color: #ffb066; }
+[data-theme="dark"] hr { border-color: var(--pv-line); opacity: 1; }
+[data-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-color: var(--pv-d-text); --bs-table-border-color: var(--pv-line); }
+
+/* Images: slightly calmer in the dark */
+[data-theme="dark"] .pv-card__media img,
+[data-theme="dark"] .entry-content img { filter: brightness(.92) contrast(1.03); }
+
+/* Footer is already dark: just deepen it */
+[data-theme="dark"] .site-footer { background: linear-gradient(180deg, #0e0805, #070302); border-top: 1px solid var(--pv-line); }
+[data-theme="dark"] .back-to-top { box-shadow: 0 10px 26px rgba(0, 0, 0, .6); }

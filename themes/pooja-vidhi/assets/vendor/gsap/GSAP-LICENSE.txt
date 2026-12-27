@@ -1,0 +1,6 @@
+GSAP (GreenSock Animation Platform) 3.15.0 + ScrollTrigger
+https://gsap.com  |  https://gsap.com/standard-license
+Copyright 2026, GreenSock. All rights reserved.
+Distributed under the GreenSock "Standard No Charge License" (free for most projects, including commercial,
+as long as you are not creating a product that competes with GreenSock's own visual animation tools).
+Please read the full licence at https://gsap.com/standard-license before using it on a client project.

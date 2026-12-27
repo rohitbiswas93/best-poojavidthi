@@ -1,0 +1,444 @@
+.page-hero,
+.pv-card__media {
+	position: relative;
+	overflow: hidden;
+}
+
+.page-hero,
+.pv-card--vidhi,
+.pv-card__media {
+	overflow: hidden;
+}
+
+.page-hero::after,
+.pv-card__om {
+	font-family: var(--font-display);
+	line-height: 1;
+}
+
+.pv-filter,
+.vidhi-step {
+	box-shadow: var(--pv-shadow-sm);
+}
+
+.page-hero {
+	padding: calc(var(--header-h) + clamp(40px, 7vw, 80px)) 0 clamp(44px, 7vw, 80px);
+	color: #fff;
+	text-align: center;
+	background: radial-gradient(circle at 85% 20%, rgba(230, 81, 0, .4), transparent 50%), radial-gradient(circle at 10% 90%, rgba(212, 175, 55, .26), transparent 46%), linear-gradient(135deg, #1a0f0a, #2b160c);
+	border-radius: 0 0 40px 40px;
+	background-color: #1a0f0a;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+.page-hero::after {
+	content: "ॐ";
+	position: absolute;
+	right: 6%;
+	bottom: -60px;
+	font-size: 16rem;
+	color: rgba(212, 175, 55, .08);
+	pointer-events: none;
+}
+
+.page-hero .eyebrow,
+.page-hero .pv-badge {
+	color: var(--pv-gold);
+}
+
+.page-hero__title {
+	color: #fff;
+	font-size: clamp(2rem, 5vw, 3.6rem);
+	margin-bottom: .35em;
+}
+
+.page-hero__text {
+	max-width: 680px;
+	margin: 0 auto;
+	color: rgba(255, 255, 255, .82);
+	font-size: 1.1rem;
+}
+
+.page-hero__badges {
+	margin-top: 1.2rem;
+}
+
+.page-hero .pv-badge {
+	background: rgba(212, 175, 55, .15);
+	border-color: rgba(212, 175, 55, .5);
+}
+
+.page-hero .pv-badge:hover {
+	background: var(--pv-gold);
+	color: var(--pv-dark);
+}
+
+.pv-filter {
+	margin-bottom: 2.5rem;
+	padding: 1.4rem;
+	border: 1px solid var(--pv-line);
+	border-radius: var(--pv-radius);
+	background: #fff;
+}
+
+.pv-card__media {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 3/2;
+	background: linear-gradient(135deg, var(--pv-tint), #ffe0b2);
+}
+
+.pv-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .7s var(--pv-ease);
+}
+
+.pv-card--vidhi:hover .pv-card__media img {
+	transform: scale(1.06);
+}
+
+.pv-card__om {
+	font-size: 5rem;
+	color: var(--pv-saffron);
+	opacity: .85;
+}
+
+.pv-card__flag {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	background: var(--pv-saffron);
+	color: #fff;
+	font-weight: 700;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	font-size: .68rem;
+}
+
+.pv-card__meta {
+	margin: 0;
+	color: var(--pv-muted);
+	font-size: .85rem;
+}
+
+.facts__icon,
+.pv-card__meta svg,
+.vidhi-nav .nav-link:hover,
+.vidhi-subtitle {
+	color: var(--pv-saffron);
+}
+
+.pv-card__meta li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.pagination {
+	--bs-pagination-active-bg: var(--pv-saffron);
+	--bs-pagination-active-border-color: var(--pv-saffron);
+	--bs-pagination-color: var(--pv-saffron);
+	--bs-pagination-hover-color: var(--pv-saffron);
+	--bs-pagination-border-color: var(--pv-line);
+	--bs-pagination-border-radius: 999px;
+	margin-top: 3rem;
+	gap: 6px;
+}
+
+.pagination .page-link {
+	border-radius: 999px !important;
+	min-width: 44px;
+	text-align: center;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.vidhi-aside {
+	position: sticky;
+	top: calc(var(--header-h) + 20px);
+}
+
+.vidhi-aside__title {
+	font-size: 1.15rem;
+	margin-bottom: 1rem;
+}
+
+.facts li {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	margin-bottom: .9rem;
+	font-size: .93rem;
+}
+
+.facts__icon {
+	margin-top: .2rem;
+}
+
+.vidhi-nav .nav {
+	gap: 6px;
+}
+
+.vidhi-nav .nav-link {
+	padding: .55rem 1rem;
+	border-radius: 999px;
+	color: var(--pv-text);
+	font-weight: 600;
+	font-size: .9rem;
+	white-space: nowrap;
+	background: #fff;
+	border: 1px solid var(--pv-line);
+}
+
+.vidhi-nav .nav-link.active {
+	background: var(--pv-saffron);
+	border-color: var(--pv-saffron);
+	color: #fff;
+}
+
+@media (min-width:992px) {
+	.vidhi-nav .nav-link {
+		white-space: normal;
+	}
+}
+
+.vidhi-section {
+	margin-bottom: 3.5rem;
+	scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.vidhi-section__title {
+	position: relative;
+	margin-bottom: 1.4rem;
+	padding-bottom: .7rem;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.vidhi-section__title::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 64px;
+	height: 3px;
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--pv-saffron), var(--pv-gold));
+}
+
+.vidhi-subtitle {
+	font-size: 1.25rem;
+}
+
+.samagri-list {
+	columns: 1;
+	column-gap: 2rem;
+}
+
+@media (min-width:768px) {
+	.samagri-list {
+		columns: 2;
+	}
+}
+
+.samagri-list .form-check {
+	break-inside: avoid;
+	padding: .6rem .6rem .6rem 2.1rem;
+	margin-bottom: .35rem;
+	border-radius: 10px;
+}
+
+.samagri-list .form-check:hover {
+	background: var(--pv-tint);
+}
+
+.samagri-list .form-check-input:checked+.form-check-label {
+	text-decoration: line-through;
+	color: var(--pv-muted);
+}
+
+.vidhi-steps {
+	counter-reset: s;
+}
+
+.vidhi-step {
+	display: flex;
+	gap: 18px;
+	margin-bottom: 1.4rem;
+	padding: 1.3rem 1.4rem;
+	border: 1px solid var(--pv-line);
+	border-radius: var(--pv-radius-sm);
+	background: #fff;
+}
+
+.vidhi-step .step-number {
+	margin: 0;
+	flex: none;
+}
+
+.vidhi-step__title {
+	margin-bottom: .35rem;
+	font-size: 1.2rem;
+}
+
+.vidhi-step__text p:last-child {
+	margin-bottom: 0;
+}
+
+.vidhi-step__text {
+	color: var(--pv-muted);
+}
+
+.mantra-sanskrit {
+	font-family: var(--font-display), "Noto Serif Devanagari", serif;
+	font-size: 1.5rem;
+	line-height: 1.8;
+	color: var(--pv-text);
+}
+
+.mantra-meaning {
+	color: var(--pv-muted);
+	font-size: .95rem;
+}
+
+.pv-card--aarti {
+	background: linear-gradient(180deg, #fffaf0, #fff);
+	border-top: 4px solid var(--pv-gold);
+}
+
+.aarti-verse {
+	text-align: center;
+	line-height: 2;
+	color: var(--pv-text);
+	margin-bottom: 1.2rem;
+}
+
+.prayer {
+	margin: 0;
+	padding: 1.6rem 1.8rem;
+	border-left: 5px solid var(--pv-gold);
+	border-radius: 0 var(--pv-radius-sm) var(--pv-radius-sm) 0;
+	background: var(--pv-tint);
+	font-size: 1.08rem;
+	font-style: italic;
+}
+
+.pv-accordion {
+	--bs-accordion-bg: transparent;
+	--bs-accordion-border-color: var(--pv-line);
+	--bs-accordion-active-bg: var(--pv-tint);
+	--bs-accordion-active-color: var(--pv-saffron);
+	--bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--pv-saffron-rgb), .18);
+}
+
+.entry-content {
+	font-size: 1.05rem;
+}
+
+.entry-content h2,
+.entry-content h3 {
+	margin-top: 1.6em;
+}
+
+.entry-content img {
+	border-radius: var(--pv-radius-sm);
+}
+
+.entry-content ol,
+.entry-content ul {
+	padding-left: 1.4rem;
+	margin-bottom: 1em;
+}
+
+.entry-content a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.katha p {
+	line-height: 1.9;
+}
+
+.comments-area {
+	margin-top: 3rem;
+}
+
+.contact-list {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+}
+
+.contact-list .card-body {
+	align-items: center;
+}
+
+.contact-list .pv-card__icon {
+	width: 52px;
+	height: 52px;
+	margin: 0;
+	flex: none;
+}
+
+.pv-card--form {
+	--bs-card-spacer-y: 2.2rem;
+	--bs-card-spacer-x: 2.2rem;
+}
+
+/* Contact Form 7 (assetsareonlyloadedonpagesthatshowaform) */
+.wpcf7 form .wpcf7-form-control-wrap {
+	display: block;
+}
+
+.wpcf7 .wpcf7-not-valid-tip {
+	margin-top: .3rem;
+	color: #dc3545;
+	font-size: .85rem;
+}
+
+.wpcf7 .wpcf7-not-valid {
+	border-color: #dc3545;
+}
+
+.wpcf7 .wpcf7-list-item {
+	margin: 0;
+}
+
+.wpcf7 .wpcf7-acceptance label {
+	display: flex;
+	gap: 10px;
+	font-size: .92rem;
+}
+
+.wpcf7 .wpcf7-spinner {
+	margin: 0 0 0 12px;
+	vertical-align: middle;
+}
+
+.wpcf7 form .wpcf7-response-output {
+	margin: 1.2rem 0 0;
+	padding: .9rem 1.1rem;
+	border-radius: var(--pv-radius-sm);
+	border: 1px solid var(--pv-line);
+	font-size: .95rem;
+}
+
+.wpcf7 form.sent .wpcf7-response-output {
+	border-color: #198754;
+	background: #d1e7dd;
+	color: #0f5132;
+}
+
+.wpcf7 form.failed .wpcf7-response-output,
+.wpcf7 form.invalid .wpcf7-response-output,
+.wpcf7 form.spam .wpcf7-response-output,
+.wpcf7 form.unaccepted .wpcf7-response-output {
+	border-color: #dc3545;
+	background: #f8d7da;
+	color: #842029;
+}

@@ -1,0 +1,603 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Pooja Vidhi Theme: User Guide</title><style>:root{--bg:#fffcf7;--fg:#2b1f17;--muted:#6b5a4e;--line:#ecd9c3;--accent:#e65100;--gold:#b8860b;--code:#fff3e0}
+@media (prefers-color-scheme:dark){:root{--bg:#120c08;--fg:#f5ece2;--muted:#bba998;--line:#3a2a1f;--accent:#ff8a3d;--gold:#d4af37;--code:#1e1510}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header.hero{padding:56px 24px;text-align:center;background:linear-gradient(135deg,#3a1408,#8a2e05 55%,#e65100);color:#fff}header.hero h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.6rem)}header.hero p{margin:0;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:.92rem;border-right:1px solid var(--line);padding-right:20px}nav.toc ul{list-style:none;margin:0;padding:0}nav.toc li{margin:.25rem 0}nav.toc ul ul{padding-left:14px}nav.toc a{color:var(--muted);text-decoration:none}nav.toc a:hover{color:var(--accent)}
+main h1{display:none}main h2{margin-top:2.4rem;padding-bottom:.4rem;border-bottom:2px solid var(--line);color:var(--accent)}main h3{margin-top:1.8rem}main a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--code)}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font-size:.9em}pre{background:#1d1510;color:#f6e9d9;padding:16px;border-radius:12px;overflow:auto}pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--gold);background:var(--code);border-radius:0 8px 8px 0}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav.toc{position:static;border:0;max-height:none;padding:0}}@media print{nav.toc{display:none}.wrap{display:block}header.hero{background:none;color:#000}}</style></head><body><header class='hero'><h1>Pooja Vidhi Theme: User Guide</h1><p>Version 2.3.0</p></header><div class='wrap'><nav class='toc' aria-label='Contents'><div class="toc">
+<ul>
+<li><a href="#1-contents">1. Contents</a></li>
+<li><a href="#2-install-and-update">2. Install and update</a></li>
+<li><a href="#3-what-activation-creates">3. What activation creates</a></li>
+<li><a href="#4-where-do-i-edit-what">4. Where do I edit what?</a></li>
+<li><a href="#5-temples">5. Temples</a><ul>
+<li><a href="#51-add-a-temple">5.1 Add a temple</a></li>
+<li><a href="#52-where-temples-appear">5.2 Where temples appear</a></li>
+<li><a href="#53-temple-types-and-states">5.3 Temple types and states</a></li>
+<li><a href="#54-edit-the-temples-page-itself">5.4 Edit the Temples page itself</a></li>
+</ul>
+</li>
+<li><a href="#6-ekadashi-guide">6. Ekadashi guide</a></li>
+<li><a href="#7-pooja-vidhis">7. Pooja vidhis</a><ul>
+<li><a href="#71-the-overview-tab-of-pooja-vidhi-details">7.1 The Overview tab of "Pooja Vidhi Details"</a></li>
+<li><a href="#72-automatic-reading-time">7.2 Automatic reading time</a></li>
+</ul>
+</li>
+<li><a href="#8-other-pages">8. Other pages</a></li>
+<li><a href="#9-dark-light-mode-colours-and-scrollbar">9. Dark / light mode, colours and scrollbar</a></li>
+<li><a href="#10-menus">10. Menus</a></li>
+<li><a href="#11-photos-and-the-demo-images">11. Photos and the demo images</a></li>
+<li><a href="#12-rest-api-plugin">12. REST API plugin</a></li>
+<li><a href="#13-troubleshooting">13. Troubleshooting</a></li>
+<li><a href="#14-for-developers">14. For developers</a><ul>
+<li><a href="#141-file-map">14.1 File map</a></li>
+<li><a href="#142-child-theme">14.2 Child theme</a></li>
+<li><a href="#143-hooks">14.3 Hooks</a></li>
+<li><a href="#144-template-helpers">14.4 Template helpers</a></li>
+<li><a href="#145-field-types">14.5 Field types</a></li>
+<li><a href="#146-data-storage">14.6 Data storage</a></li>
+<li><a href="#147-security">14.7 Security</a></li>
+</ul>
+</li>
+<li><a href="#15-credits">15. Credits</a></li>
+</ul>
+</div>
+</nav><main><h1 id="pooja-vidhi-theme-user-guide">Pooja Vidhi Theme: User Guide</h1>
+<p>Version 2.3.0 · For site owners, editors and developers</p>
+<p>This guide explains how to install the theme, where every part of the site is edited in the WordPress admin, and how to extend it. You never need to touch code to manage content.</p>
+<hr />
+<h2 id="1-contents">1. Contents</h2>
+<ol>
+<li><a href="#2-install-and-update">Install and update</a></li>
+<li><a href="#3-what-activation-creates">What activation creates</a></li>
+<li><a href="#4-where-do-i-edit-what">Where do I edit what?</a></li>
+<li><a href="#5-temples">Temples</a></li>
+<li><a href="#6-ekadashi-guide">Ekadashi guide</a></li>
+<li><a href="#7-pooja-vidhis">Pooja vidhis</a></li>
+<li><a href="#8-other-pages">Other pages: About, Services, Gallery, FAQ, Calendar, Contact</a></li>
+<li><a href="#9-dark--light-mode-colours-and-scrollbar">Dark / light mode, colours and scrollbar</a></li>
+<li><a href="#10-menus">Menus</a></li>
+<li><a href="#11-photos-and-the-demo-images">Photos and the demo images</a></li>
+<li><a href="#12-rest-api-plugin">REST API plugin</a></li>
+<li><a href="#13-troubleshooting">Troubleshooting</a></li>
+<li><a href="#14-for-developers">For developers</a></li>
+</ol>
+<hr />
+<h2 id="2-install-and-update">2. Install and update</h2>
+<p><strong>Requirements:</strong> WordPress 6.0 or newer, PHP 7.4 or newer. Contact Form 7 is recommended for the Contact page.</p>
+<p><strong>New site</strong></p>
+<ol>
+<li>Go to <strong>Appearance → Themes → Add New → Upload Theme</strong>, choose <code>pooja-vidhi.zip</code> and click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
+<li>Demo pages, temples, menus and photos are created automatically. This takes a few seconds because the demo photos are copied into the Media Library.</li>
+<li>Go to <strong>Settings → Permalinks</strong> and click <strong>Save Changes</strong> once (this makes the new temple addresses work).</li>
+</ol>
+<p><strong>Updating from an older version</strong></p>
+<ol>
+<li>Upload the new zip the same way and choose <strong>Replace current with uploaded</strong>.</li>
+<li>The first time an administrator opens the admin, the theme adds anything that is missing (new pages, the temples, the Ekadashi guide) and shows a notice. It <strong>never overwrites</strong> anything you have edited.</li>
+<li>Save <strong>Settings → Permalinks</strong> once.</li>
+</ol>
+<p><strong>Your own empty pages are reused.</strong> If you already created an empty page called <em>Temple</em>, <em>Gallery</em>, <em>FAQ</em> or similar (no text, no template), the theme turns that page into the matching template page instead of creating a duplicate. A page that already has your own text is left alone and the theme creates a separate page next to it.</p>
+<hr />
+<h2 id="3-what-activation-creates">3. What activation creates</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Address (example)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home page</td>
+<td><code>/</code></td>
+<td>Set as the front page</td>
+</tr>
+<tr>
+<td>About Us</td>
+<td><code>/about-us/</code></td>
+<td>About template</td>
+</tr>
+<tr>
+<td><strong>Temples</strong></td>
+<td><code>/temples/</code> (or your <code>/temple/</code> page)</td>
+<td>Temples template + 12 temple guides</td>
+</tr>
+<tr>
+<td><strong>Ekadashi Guide</strong></td>
+<td><code>/ekadashi-guide/</code></td>
+<td>All 24 Ekadashis with katha</td>
+</tr>
+<tr>
+<td>Services</td>
+<td><code>/services/</code></td>
+<td>Book a pandit</td>
+</tr>
+<tr>
+<td>Gallery</td>
+<td><code>/gallery/</code></td>
+<td>Photo gallery with lightbox</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td><code>/faq/</code></td>
+<td>Searchable questions</td>
+</tr>
+<tr>
+<td>Festival Calendar</td>
+<td><code>/festival-calendar/</code></td>
+<td>Built from festival dates</td>
+</tr>
+<tr>
+<td>Contact Us</td>
+<td><code>/contact-us/</code></td>
+<td>Contact Form 7 form</td>
+</tr>
+<tr>
+<td>Privacy, Terms</td>
+<td></td>
+<td>Standard text pages</td>
+</tr>
+<tr>
+<td>9 pooja vidhis</td>
+<td><code>/pooja-vidhi/...</code></td>
+<td>Each with a featured photo</td>
+</tr>
+<tr>
+<td>12 temples</td>
+<td><code>/temple/kashi-vishwanath/</code> ...</td>
+<td>Types, states, gallery, FAQs</td>
+</tr>
+<tr>
+<td>Menus</td>
+<td></td>
+<td>Primary (mega menu) and Footer, with an <strong>Explore</strong> dropdown</td>
+</tr>
+</tbody>
+</table>
+<p>All of this is ordinary WordPress content. Edit it, replace it or delete it.</p>
+<hr />
+<h2 id="4-where-do-i-edit-what">4. Where do I edit what?</h2>
+<p>Everything is managed from the admin. Start at <strong>Pooja Vidhi → Theme Settings → Overview</strong>: it lists every page with an <strong>Edit content</strong> button.</p>
+<table>
+<thead>
+<tr>
+<th>I want to change...</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo, site title</td>
+<td>Appearance → Customize → Site Identity</td>
+</tr>
+<tr>
+<td>Brand colours, dark mode default, scrollbar</td>
+<td>Pooja Vidhi → Theme Settings → <em>Dark / Light Mode &amp; Scrollbar</em> and <em>Colours</em></td>
+</tr>
+<tr>
+<td>Header button, search, footer text, contact details, social links</td>
+<td>Pooja Vidhi → Theme Settings (tabs)</td>
+</tr>
+<tr>
+<td>Home page sections (slider, panchang, steps, mantras, booking banner)</td>
+<td>Pages → Home → "Home Page Sections" box</td>
+</tr>
+<tr>
+<td>A page's banner, sections, photos, questions, prices</td>
+<td>Pages → (the page) → "... Page Content" box</td>
+</tr>
+<tr>
+<td>Temples</td>
+<td><strong>Temples</strong> menu</td>
+</tr>
+<tr>
+<td>Pooja vidhis</td>
+<td><strong>Vidhi</strong> menu</td>
+</tr>
+<tr>
+<td>Menus</td>
+<td>Appearance → Menus</td>
+</tr>
+</tbody>
+</table>
+<p>The same options are also in <strong>Appearance → Customize</strong> with a live preview. Both screens save to the same place.</p>
+<p><strong>Tip:</strong> each page template has its own tabbed box under the editor. If you do not see it, make sure the page uses that template (right-hand panel → Template) and click <strong>Update</strong>, then reload the page.</p>
+<hr />
+<h2 id="5-temples">5. Temples</h2>
+<p>Temples are their own content type, with a full guide for each: overview, history, daily aarti schedule, poojas, how to reach, gallery and FAQs.</p>
+<h3 id="51-add-a-temple">5.1 Add a temple</h3>
+<ol>
+<li><strong>Temples → Add New</strong>.</li>
+<li>Type the temple name as the title. Write an introduction in the editor (optional).</li>
+<li>Set the <strong>Featured image</strong>. Use a wide photo (at least 1600 × 900 px): it becomes the banner and the card photo.</li>
+<li>Write a short <strong>Excerpt</strong> (used by search engines and some lists).</li>
+<li>Fill in the <strong>Temple Details</strong> box. It has six tabs:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overview</strong></td>
+<td>Tagline, main deity, city, state, country, built/era, architecture, highlights (one per line), <em>Featured temple</em> switch</td>
+</tr>
+<tr>
+<td><strong>History &amp; significance</strong></td>
+<td>History, religious significance, legend (formatted text)</td>
+</tr>
+<tr>
+<td><strong>Darshan &amp; visit</strong></td>
+<td>Darshan timings, daily aarti and ritual schedule (add rows), best time, time needed, festivals, entry fee, dress code, photography, facilities</td>
+</tr>
+<tr>
+<td><strong>How to reach</strong></td>
+<td>Address, latitude and longitude, map link, website, phone, by air / rail / road, nearby places</td>
+</tr>
+<tr>
+<td><strong>Gallery &amp; poojas</strong></td>
+<td>Photo gallery (add rows), video link (YouTube or Vimeo), poojas and sevas offered</td>
+</tr>
+<tr>
+<td><strong>FAQs</strong></td>
+<td>Questions and answers</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>In the right column choose a <strong>Temple Type</strong> (for example <em>Jyotirlinga</em>). Types become the filter buttons on the temples page. The <strong>State</strong> is filled automatically from the State field.</li>
+<li>Click <strong>Publish</strong>.</li>
+</ol>
+<p>Sections with no data are hidden, so a short temple page is fine.</p>
+<h3 id="52-where-temples-appear">5.2 Where temples appear</h3>
+<ul>
+<li><strong>Temples page</strong> (<code>/temples/</code>): search box, type filter buttons and a card grid.</li>
+<li><strong>Single temple</strong> (<code>/temple/&lt;name&gt;/</code>): banner, quick-fact strip, scroll-spy navigation, all sections, related temples and search-engine data.</li>
+<li><strong>Temple type / state pages</strong>: <code>/temple-type/jyotirlinga/</code>, <code>/temple-state/gujarat/</code>.</li>
+<li><strong>Home page</strong>: a <em>Featured Temples</em> strip shows temples that have <em>Featured temple</em> switched on (latest three if none).</li>
+</ul>
+<h3 id="53-temple-types-and-states">5.3 Temple types and states</h3>
+<p><strong>Temples → Temple Types</strong> lets you add, rename or describe types. A type description is shown in the banner of its page. You can add a type to a menu under <strong>Appearance → Menus → Temple Types</strong>.</p>
+<h3 id="54-edit-the-temples-page-itself">5.4 Edit the Temples page itself</h3>
+<p><strong>Pages → Temples → Temples Page Content</strong>: banner, intro text, whether to show search and filters, how many temples to show, the visiting guide cards and the call-to-action banner.</p>
+<hr />
+<h2 id="6-ekadashi-guide">6. Ekadashi guide</h2>
+<p><strong>Pages → Ekadashi Guide → Ekadashi Guide Content</strong> (tabs):</p>
+<ul>
+<li><strong>Banner</strong>, <strong>Introduction</strong> (what Ekadashi is, link to the pooja vidhi).</li>
+<li><strong>All 24 Ekadashis</strong>: a row for each Ekadashi with name, also-known-as, Hindu month, paksha (Shukla or Krishna), next date, short significance, katha summary and main benefit.</li>
+<li><strong>Types of fast</strong>, <strong>Do &amp; don't</strong>, <strong>Vrat vidhi</strong> (six steps), <strong>FAQs</strong>, <strong>Call to action</strong>.</li>
+</ul>
+<p>On the page visitors see a <em>Next Ekadashi</em> highlight with a days-to-go counter, search and Shukla/Krishna filters, and a pop-up katha for each Ekadashi.</p>
+<blockquote>
+<p><strong>Important: update the dates.</strong> The demo dates are placeholders counted from the day the theme was installed. Every year copy the real dates from your panchang into the <strong>Next date</strong> column. The <em>Next Ekadashi</em> highlight and the REST API use these dates. Months follow the purnimanta (North Indian) calendar; the page says dates vary by region.</p>
+</blockquote>
+<p>The katha texts are short summaries of traditional stories. Review them with your pandit before publishing.</p>
+<hr />
+<h2 id="7-pooja-vidhis">7. Pooja vidhis</h2>
+<p><strong>Vidhi → Add New.</strong> Each vidhi has tabs for samagri, steps, mantras (with audio), aarti, katha, benefits, prayer, FAQs and more. Give it a <strong>Deity</strong> and a <strong>Pooja Type</strong>, and set a <strong>Festival date</strong> to make it appear on the Festival Calendar. A featured photo is shown on cards and as the banner.</p>
+<h3 id="71-the-overview-tab-of-pooja-vidhi-details">7.1 The Overview tab of "Pooja Vidhi Details"</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>How it works</th>
+<th>Where visitors see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Short subtitle</strong></td>
+<td>A small editor (bold, italic, link). Other formatting is removed when you save.</td>
+<td>Under the title in the banner and the home slider with formatting; as plain text on cards, in search results and in the API</td>
+</tr>
+<tr>
+<td><strong>Badges</strong></td>
+<td>A <strong>multi-select dropdown (Select2)</strong>: type to search, click to add, or type your own badge and press Enter. Up to five. Ready-made badges: Featured, Popular, Upcoming, New, Trending, Festival Special, Beginner Friendly, Must Do, For the Family</td>
+<td>Coloured chips on cards (first two) and above the title in the banner</td>
+</tr>
+<tr>
+<td><strong>Best muhurat (time)</strong></td>
+<td>The time of day, for example <em>Brahma Muhurat, before sunrise</em></td>
+<td>"Best muhurat" in Quick facts</td>
+</tr>
+<tr>
+<td><strong>Best day(s)</strong></td>
+<td>A <strong>separate</strong> multi-select: weekdays plus Purnima, Amavasya, Ekadashi, Pradosh, Chaturthi, Ashtami, Navami, or your own</td>
+<td>"Best day" chips in Quick facts. When today's weekday is listed, the page shows an <strong>Auspicious today</strong> highlight</td>
+</tr>
+<tr>
+<td>Duration, Difficulty, Festival date, Video URL, Featured</td>
+<td>As before</td>
+<td>Quick facts, calendar, home slider</td>
+</tr>
+</tbody>
+</table>
+<p>There is <strong>no Reading time field</strong> any more: it is worked out automatically (next section).</p>
+<p>On the <strong>Vidhi</strong> list you can see a <strong>Badges</strong> and a <strong>Reading time</strong> column and filter the list by badge.</p>
+<h3 id="72-automatic-reading-time">7.2 Automatic reading time</h3>
+<p>When you save a vidhi, the theme gathers <strong>all the text</strong> of the Pooja Vidhi Details box (subtitle, badges, samagri, steps, mantras, aarti, katha, prayer, FAQs ...) together with the editor text, counts the words and stores the number. Visitors see, for example, <strong>6 min read</strong> in the banner, in Quick facts and on cards, and search engines receive it as the time required.</p>
+<ul>
+<li>Reading speed is <strong>200 words per minute</strong> by default. Change it (100 to 400) or hide the reading time under <strong>Pooja Vidhi → Theme Settings → General</strong>. The new speed applies at once; you do not need to re-save vidhis.</li>
+<li>Sanskrit mantra text counts double because it is read more slowly. Audio, video and links are not counted.</li>
+<li>The estimate is at least 1 minute, and nothing is shown for a vidhi without text.</li>
+</ul>
+<hr />
+<h2 id="8-other-pages">8. Other pages</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Box on the edit screen</th>
+<th>What you manage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>About Us</td>
+<td>About Page Content</td>
+<td>Banner, numbers (count-up), story with image and badge, values, team, journey/timeline</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Services Page Content</td>
+<td>Service cards with prices and "most popular", how booking works, why us, reviews</td>
+</tr>
+<tr>
+<td>Gallery</td>
+<td>Gallery Page Content</td>
+<td>Photos with captions and categories (filter buttons + lightbox)</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>FAQ Page Content</td>
+<td>Questions with categories, side card</td>
+</tr>
+<tr>
+<td>Festival Calendar</td>
+<td>Festival Calendar Content</td>
+<td>Extra festivals. Vidhis with a festival date are added automatically</td>
+</tr>
+<tr>
+<td>Contact Us</td>
+<td>Page editor + Contact Form 7</td>
+<td>Your form. Phone, email and address are in Theme Settings</td>
+</tr>
+<tr>
+<td>Full Width (template)</td>
+<td>none</td>
+<td>A plain wide page for any content</td>
+</tr>
+</tbody>
+</table>
+<p>Every box has a <strong>Call to action</strong> tab for the banner at the bottom of the page.</p>
+<hr />
+<h2 id="9-dark-light-mode-colours-and-scrollbar">9. Dark / light mode, colours and scrollbar</h2>
+<p><strong>Pooja Vidhi → Theme Settings → Dark / Light Mode &amp; Scrollbar</strong></p>
+<ul>
+<li><strong>Show the switch in the header</strong>: the sun/moon button.</li>
+<li><strong>Default mode</strong>: <strong>dark</strong> (default for new installs), light, or follow the visitor's device. A visitor's own choice, made with the sun/moon button, is remembered in their browser. If you saved a different default earlier, your choice is kept: change it here.</li>
+<li><strong>Dark colours</strong>: page background, card colour and text colour used in dark mode.</li>
+<li><strong>Scrollbar</strong>: start and end colour of the thumb, track colour for light and dark, width, and <em>shift colour while scrolling</em> (the thumb slowly changes from the start colour to the end colour as the page is scrolled).</li>
+</ul>
+<p>Brand colours (saffron, gold, background) are in the <strong>Colours</strong> tab. Colour pickers show the chosen value next to them. Use <strong>Reset this tab to defaults</strong> to go back.</p>
+<hr />
+<h2 id="10-menus">10. Menus</h2>
+<p>The theme has two menu locations: <strong>Primary</strong> (mega menu and mobile drawer) and <strong>Footer</strong>. On a new install both menus are created for you, including an <strong>Explore</strong> dropdown with Temples, Ekadashi, Festival Calendar, Gallery, Services and FAQ.</p>
+<p>To add a temple type, a state or a single temple to a menu use <strong>Appearance → Menus</strong> (open <em>Screen Options</em> at the top to show <em>Temple Types</em>, <em>Temple States</em> and <em>Temples</em>).</p>
+<p>If you have your own menu already, the theme does not change it.</p>
+<hr />
+<h2 id="11-photos-and-the-demo-images">11. Photos and the demo images</h2>
+<p>The bundled photos are <strong>illustrations generated for the theme</strong> (temple silhouettes, altars, avatars), not real photographs. They are copied to the Media Library on activation so you can replace them:</p>
+<ul>
+<li><strong>Temples</strong>: change the Featured image and the gallery photos.</li>
+<li><strong>Pages</strong>: change the images in the page's content box.</li>
+<li><strong>Pooja vidhis</strong>: change the Featured image.</li>
+</ul>
+<p>For temple photos please use pictures you own or have permission to use.</p>
+<hr />
+<h2 id="12-rest-api-plugin">12. REST API plugin</h2>
+<p>The separate plugin <strong>Pooja Vidhi REST API</strong> (<code>pooja-vidhi-rest-api.zip</code>) gives mobile apps and other websites read-only JSON access to vidhis, temples, all 24 Ekadashis, festivals, pages, menus and site information, with search, "temples near me", an API key option, CORS and caching.</p>
+<p>Install it under <strong>Plugins → Add New → Upload Plugin</strong>, then open <strong>Settings → Pooja Vidhi API</strong>. See the plugin's own user guide for every endpoint.</p>
+<hr />
+<h2 id="13-troubleshooting">13. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temple addresses show "Page not found"</td>
+<td><strong>Settings → Permalinks → Save Changes</strong> (once).</td>
+</tr>
+<tr>
+<td><code>/temple/</code> shows an empty page</td>
+<td>The page has no template. Edit it, choose the <strong>Temples</strong> template and click Update. (A truly empty page is converted automatically on update.)</td>
+</tr>
+<tr>
+<td>A page box (e.g. "Temples Page Content") is missing</td>
+<td>Choose the template in the page's right panel, click Update, reload.</td>
+</tr>
+<tr>
+<td>Dark mode button does nothing / flickers</td>
+<td>Clear any caching plugin and your browser cache; make sure the theme's JavaScript is not combined or delayed by an optimisation plugin.</td>
+</tr>
+<tr>
+<td>Scrollbar does not change colour</td>
+<td>Colour-changing needs a recent Chrome, Edge or Safari. Firefox shows the plain themed scrollbar.</td>
+</tr>
+<tr>
+<td>Demo photos missing</td>
+<td>The Media Library import needs write access to <code>wp-content/uploads</code>. Check permissions, then <strong>Pooja Vidhi → Demo Content Setup</strong> (also under Tools → Pooja Vidhi Setup) again (it only adds what is missing).</td>
+</tr>
+<tr>
+<td>Badges show as one text after updating</td>
+<td>Open the admin once as an administrator: the theme converts old single badges to the new list automatically.</td>
+</tr>
+<tr>
+<td>I deleted demo content and want it back</td>
+<td><strong>Pooja Vidhi → Demo Content Setup</strong> and run it: only missing items are created.</td>
+</tr>
+<tr>
+<td>I changed a text on a page but it is the old one on the site</td>
+<td>Clear your cache plugin. The theme itself does not cache pages.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-for-developers">14. For developers</h2>
+<h3 id="141-file-map">14.1 File map</h3>
+<pre><code>pooja-vidhi/
+├─ functions.php                  bootstrap, constants, module loader
+├─ header.php / footer.php        site chrome (dark-mode switch, menus, footer)
+├─ front-page.php                 home: loads template-parts/home/*.php in order
+├─ single-pooja_vidhi.php         single vidhi        (parts: template-parts/single/)
+├─ single-pv_temple.php           single temple       (parts: template-parts/temple/)
+├─ taxonomy-temple_type.php       temple type archive
+├─ taxonomy-temple_state.php      temple state archive
+├─ page-templates/                About, Temples, Services, Gallery, FAQ, Calendar,
+│                                 Ekadashi, Contact, Full Width
+├─ template-parts/
+│  ├─ home/                       home sections (incl. temples.php)
+│  ├─ temple/                     card, listing, aside, section-*, related, schema
+│  └─ content/                    page-hero, cards
+├─ inc/
+│  ├─ class-pv-temples.php        Temple post type, taxonomies, fields, helpers
+│  ├─ class-pv-pages.php          page-template fields (About ... Ekadashi), pv_pg_* helpers
+│  ├─ class-pv-reading-time.php   automatic reading time (collect text, count words)
+│  ├─ class-pv-vidhi-admin.php    Badges column and badge filter in the vidhi list
+│  ├─ class-pv-post-type.php      Vidhi post type + taxonomies
+│  ├─ class-pv-meta.php           meta boxes, saving, REST meta registration
+│  ├─ class-pv-fields.php         field engine (types, sanitising, repeaters)
+│  ├─ class-pv-installer.php      demo content, page adoption, menus, upgrades
+│  ├─ class-pv-admin.php          Theme Settings screen, notices, assets
+│  ├─ class-pv-customizer.php     Customizer sections (also drive Theme Settings)
+│  ├─ class-pv-assets.php         CSS/JS enqueue, dark-mode head script
+│  ├─ icons.php                   Font Awesome map + SVG fallbacks
+│  ├─ template-functions.php      pv_option(), pv_btn(), pv_icon() ... helpers
+│  └─ data/                       defaults.php, demo-content.php, demo-pages.php, demo-temples.php
+├─ assets/
+│  ├─ css/                        theme, modern, templates, temples, dark
+│  ├─ js/main.js + modules/       ThemeToggle, Scrollbar, Filters, Lightbox, Counters ...
+│  ├─ vendor/                     Bootstrap, Font Awesome, Select2 (self-hosted)
+│  └─ img/demo/                   generated placeholder images
+└─ docs/                          this guide
+</code></pre>
+<p>Every PHP file starts with a file-level docblock (<code>@package PoojaVidhi</code>) and every class, method and function has a PHPDoc block describing its purpose, <code>@param</code> and <code>@return</code>.</p>
+<h3 id="142-child-theme">14.2 Child theme</h3>
+<p>Create a child theme and copy any template or template part into it with the same path to override it (for example <code>template-parts/temple/section-darshan.php</code>). Data files in <code>inc/data/</code> are also loaded from the child theme first.</p>
+<h3 id="143-hooks">14.3 Hooks</h3>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pv_temple_fields</code></td>
+<td>Add or change temple fields</td>
+</tr>
+<tr>
+<td><code>pv_temple_sections</code></td>
+<td>Add, remove or reorder single-temple sections (add a <code>template-parts/temple/section-{slug}.php</code>)</td>
+</tr>
+<tr>
+<td><code>pv_page_fields</code></td>
+<td>Add or change fields of a page template box</td>
+</tr>
+<tr>
+<td><code>pv_page_templates</code></td>
+<td>Register more page templates for the content-box system</td>
+</tr>
+<tr>
+<td><code>pv_badge_options</code></td>
+<td>Change the list of ready-made badges</td>
+</tr>
+<tr>
+<td><code>pv_best_day_options</code></td>
+<td>Change the list of best days / tithis</td>
+</tr>
+<tr>
+<td><code>pv_reading_time_segments</code></td>
+<td>Add or remove text that counts towards the reading time</td>
+</tr>
+<tr>
+<td><code>pv_reading_time_text</code></td>
+<td>Adjust the combined text</td>
+</tr>
+<tr>
+<td><code>pv_reading_speed</code></td>
+<td>Change the words-per-minute value</td>
+</tr>
+<tr>
+<td><code>pv_icon_fa_map</code></td>
+<td>Map icon keys to Font Awesome icons</td>
+</tr>
+<tr>
+<td><code>pv_use_fontawesome</code></td>
+<td>Return <code>false</code> to use inline SVG icons only</td>
+</tr>
+</tbody>
+</table>
+<h3 id="144-template-helpers">14.4 Template helpers</h3>
+<pre><code class="language-php">$d = pv_temple_data( $post_id );   // all temple fields (repeaters are arrays)
+pv_temple_sections( $post_id );    // sections that have data
+pv_pg( 'ek_about' );               // a page-template field of the current page
+pv_pg_rows( 'ek_list' );           // repeater rows
+pv_pg_on( 'cta_show' );            // toggle
+pv_page_url( 'temples' );          // permalink of a theme page by key
+pv_option( 'color_saffron' );      // a Theme Settings value
+pv_icon( 'temple', 'my-class', 24 );
+pv_badges( $post_id, 2 );          // [ ['slug'=&gt;'featured','label'=&gt;'Featured'], ... ]
+pv_subtitle( $post_id, 'text' );   // 'html' keeps bold / italic / links
+pv_best_days( $post_id );          // [ ['key'=&gt;'monday','label'=&gt;'Monday','today'=&gt;true], ... ]
+pv_reading_time( $post_id );       // ['minutes'=&gt;6,'words'=&gt;1101,'label'=&gt;'6 min read']
+</code></pre>
+<h3 id="145-field-types">14.5 Field types</h3>
+<p>The field engine (<code>PV_Fields</code>) supports: <code>text</code>, <code>textarea</code>, <code>html</code> (optionally <code>editor</code> true or <code>"inline"</code>, <code>allowed_html</code> <code>"inline"</code>), <code>number</code>, <code>select</code>, <strong><code>multiselect</code></strong> (<code>options</code>, <code>tags</code>, <code>limit</code>; Select2), <code>toggle</code>, <code>date</code>, <code>url</code>, <code>media</code>, <code>attachment</code>, <code>repeater</code>. Every field definition in <code>PV_Meta::vidhi_fields()</code> has a PHPDoc block describing its meta key, type and where it is used.</p>
+<h3 id="146-data-storage">14.6 Data storage</h3>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Meta prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vidhi fields</td>
+<td><code>_pv_</code> (badges and best days are arrays; <code>_pv_reading_words</code> is the stored word count)</td>
+</tr>
+<tr>
+<td>Temple fields</td>
+<td><code>_pv_t_</code></td>
+</tr>
+<tr>
+<td>Page-template fields</td>
+<td><code>_pv_pg_</code></td>
+</tr>
+<tr>
+<td>Theme Settings</td>
+<td>theme mods (<code>get_theme_mod()</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="147-security">14.7 Security</h3>
+<p>Every save is nonce- and capability-checked and sanitised by the field type (text, URL, number range, HTML with <code>wp_kses_post</code>, attachment IDs checked). All output is escaped. Settings and API keys are never printed on the public site.</p>
+<hr />
+<h2 id="15-credits">15. Credits</h2>
+<p>Font Awesome Free 6 (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT), Bootstrap 5, Lenis, GSAP. Demo illustrations were generated for this theme and are free to use with it.</p></main></div></body></html>
